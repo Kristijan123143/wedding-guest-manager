@@ -1,0 +1,18 @@
+﻿@model Guest
+
+@{
+	ViewData["Title"] = "Confirmation";
+}
+
+<h1>Confirmation</h1>
+
+@if (Model.WillAttend == true)
+{
+    <p>Thank you, @Model.Name. We are happy that you will attend the wedding.</p>
+}
+else
+{
+    <p>Thank you, @Model.Name. Your response has been saved.</p>
+}
+
+<a asp-action="Index" class="btn btn-primary">Back to Guest List</a>

@@ -1,0 +1,139 @@
+@model WebApplication1.Models.ViewModels.GuestListViewModel
+
+@{
+    ViewData["Title"] = "Guest List";
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h1 class="mb-1">Guest List</h1>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">Register Guest</a>
+</div>
+
+@if (TempData["StatusMessage"] is string statusMessage)
+{
+    <div class="alert alert-success" role="alert">@statusMessage</div>
+}
+
+<div class="row mb-3">
+    <div class="col-md-4">
+        <div class="summary-card">
+            <span>Total Guests</span>
+            <strong>@Model.TotalGuests</strong>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="summary-card">
+            <span>Attending</span>
+            <strong>@Model.AttendingGuests</strong>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="summary-card">
+            <span>Not Attending</span>
+            <strong>@Model.NotAttendingGuests</strong>
+        </div>
+    </div>
+</div>
+
+<div class="mb-3">
+    <a asp-action="Index"
+       asp-route-sortOrder="@Model.CurrentSort"
+       class="btn @(Model.CurrentFilter == null ? "btn-primary" : "btn-outline-primary")">
+        All Guests
+    </a>
+
+    <a asp-action="Index"
+       asp-route-filter="attending"
+       asp-route-sortOrder="@Model.CurrentSort"
+       class="btn @(Model.CurrentFilter == "attending" ? "btn-primary" : "btn-outline-primary")">
+        Attending
+    </a>
+
+    <a asp-action="Index"
+       asp-route-filter="not-attending"
+       asp-route-sortOrder="@Model.CurrentSort"
+       class="btn @(Model.CurrentFilter == "not-attending" ? "btn-primary" : "btn-outline-primary")">
+        Not Attending
+    </a>
+</div>
+
+<form asp-action="Index" method="get"
+      class="row g-2 align-items-end mb-3">
+
+    @* Preserve the current filter when changing the sorting order. *@
+    <input type="hidden" name="filter" value="@Model.CurrentFilter" />
+
+    <div class="col-sm-6 col-md-4">
+        <label for="sortOrder" class="form-label">Sort by</label>
+
+        <select id="sortOrder" name="sortOrder" class="form-select">
+            <option value="name_asc"
+                    selected="@(Model.CurrentSort == "name_asc")">
+                Name (A–Z)
+            </option>
+
+            <option value="name_desc"
+                    selected="@(Model.CurrentSort == "name_desc")">
+                Name (Z–A)
+            </option>
+
+            <option value="date_desc"
+                    selected="@(Model.CurrentSort == "date_desc")">
+                Newest registered first
+            </option>
+
+            <option value="date_asc"
+                    selected="@(Model.CurrentSort == "date_asc")">
+                Oldest registered first
+            </option>
+        </select>
+    </div>
+
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Apply</button>
+    </div>
+</form>
+
+@if (!Model.Guests.Any())
+{
+    <p>
+        @(Model.TotalGuests == 0
+            ? "No guests have been registered yet."
+            : "No guests match the selected filter.")
+</p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Registered</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var guest in Model.Guests)
+            {
+                <tr>
+                    <td>@guest.Name</td>
+                    <td>@guest.Email</td>
+                    <td>@guest.PhoneNumber</td>
+                    <td>@guest.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>
+                        <a asp-action="Rsvp" asp-route-id="@guest.Id" class="btn btn-sm btn-outline-primary">RSVP</a> 
+                        <a asp-action="Details" asp-route-id="@guest.Id" class="btn btn-sm btn-outline-primary">Details</a>
+                        <a asp-action="Edit" asp-route-id="@guest.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@guest.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

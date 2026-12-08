@@ -1,0 +1,22 @@
+@model IEnumerable<string>
+
+@{
+    ViewData["Title"] = "Gallery";
+}
+
+<h1>Photo Gallery</h1>
+
+<p class="lead">
+    Here are some photos related to the wedding celebration.
+</p>
+
+<div class="row">
+    @foreach (var image in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="@image" class="card-img-top gallery-image" alt="Wedding photo" />
+            </div>
+        </div>
+    }
+</div>

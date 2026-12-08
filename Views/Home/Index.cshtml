@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="text-center mb-5">
+    <h1 class="display-4">Welcome to Emma and Lucas' Wedding</h1>
+    <p class="lead">
+        We are happy to invite you to celebrate our special day together with family and friends.
+    </p>
+</section>
+
+<section class="row align-items-center">
+    <div class="col-md-6">
+        <h2>About the Couple</h2>
+        <p>
+            Emma and Lucas met several years ago and have shared many wonderful memories together.
+            Now they are excited to begin a new chapter in life and celebrate their wedding day with the people they love.
+        </p>
+    </div>
+
+    <div class="col-md-6">
+        <h2>About the Event</h2>
+        <p>
+            The wedding celebration will include a ceremony, dinner, music, and time to enjoy the evening together.
+            Guests can find event details, view photos, and register through this website.
+        </p>
+
+        <a asp-controller="Event" asp-action="Index" class="btn btn-primary me-2">View Event Details</a>
+        <a asp-controller="Guest" asp-action="Create" class="btn btn-outline-primary">Register Guest</a>
+    </div>
+</section>

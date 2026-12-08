@@ -1,0 +1,34 @@
+@model Event
+
+@{
+    ViewData["Title"] = "Event";
+}
+
+<h1>Event Details</h1>
+
+<p class="lead">
+    Here you can find the most important information about the wedding celebration.
+</p>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <h2 class="card-title">@Model.Title</h2>
+
+        <dl class="row mt-4">
+            <dt class="col-sm-3">Date</dt>
+            <dd class="col-sm-9">@Model.Date</dd>
+
+            <dt class="col-sm-3">Time</dt>
+            <dd class="col-sm-9">@Model.Time</dd>
+
+            <dt class="col-sm-3">Location</dt>
+            <dd class="col-sm-9">@Model.Location</dd>
+        </dl>
+
+        <p>
+            The ceremony will be followed by dinner, music, and an evening celebration.
+        </p>
+
+        <a asp-controller="Guest" asp-action="Create" class="btn btn-primary">Register Guest</a>
+    </div>
+</div>
